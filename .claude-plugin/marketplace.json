@@ -1,0 +1,18 @@
+{
+  "name": "hashprove",
+  "description": "HashProve: check which AI model wrote a reply, with Anthropic's open-source FlashProve proofs recorded on Hedera. Made by ColdAI.",
+  "owner": {
+    "name": "ColdAI LLC",
+    "url": "https://coldai.org/"
+  },
+  "metadata": {
+    "description": "HashProve: check which AI model wrote a reply, with Anthropic's open-source FlashProve proofs recorded on Hedera. Made by ColdAI."
+  },
+  "plugins": [
+    {
+      "name": "hashprove",
+      "source": "./plugins/hashprove",
+      "description": "Check which AI model wrote a reply, and whether a text is the one sealed on Hedera. Checks only: no wallet, no keys, no payments."
+    }
+  ]
+}
