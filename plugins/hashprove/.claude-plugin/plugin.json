@@ -2,7 +2,7 @@
   "name": "hashprove",
   "displayName": "HashProve",
   "version": "1.0.0",
-  "description": "Check which AI model wrote a reply, and whether a text is the one that was sealed on the Hedera ledger. HashProve checks proofs made with Anthropic's open-source FlashProve, on your own computer. This plugin only checks: it seals nothing, has no wallet, and needs no account or key.",
+  "description": "Check whether a text is the one that was sealed on the Hedera ledger, read an AI provider's HashProve log, and see what a HashProve proof claims. HashProve records proofs made with Anthropic's open-source FlashProve on Hedera. This plugin only checks: it seals nothing, has no wallet, and needs no account or key.",
   "author": {
     "name": "ColdAI LLC",
     "url": "https://coldai.org/hashprove/"
@@ -14,11 +14,19 @@
   "termsOfServiceUrl": "https://coldai.org/legal/terms-consumer/",
   "repository": "https://github.com/ColdAI-org/hashprove-plugin",
   "license": "Apache-2.0",
-  "keywords": ["ai-provenance", "verification", "flashprove", "zero-knowledge", "hedera", "fact-checking"],
+  "keywords": [
+    "ai-provenance",
+    "verification",
+    "flashprove",
+    "zero-knowledge",
+    "hedera",
+    "fact-checking"
+  ],
   "mcpServers": {
     "hashprove": {
-      "command": "npx",
-      "args": ["-y", "hashprove@0.1.1", "mcp"]
+      "type": "http",
+      "url": "https://hashprove.dev/mcp"
     }
-  }
+  },
+  "icon": ".claude-plugin/icon.png"
 }

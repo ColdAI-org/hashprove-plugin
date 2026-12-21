@@ -1,36 +1,30 @@
 ---
 name: check-ai-reply
-description: Check a HashProve proof, receipt, sealed text or Hedera reference with HashProve's tools, and explain honestly what the result shows and what it does not. Use when someone asks which AI model wrote a reply, shares a HashProve proof or receipt, names a reference such as 0.0.TOPIC/N, or asks whether a text is the one that was sealed on Hedera.
+description: Check a sealed text, a provider's HashProve log or what a HashProve proof claims, with HashProve's tools, and explain honestly what the result shows and what it does not. Use when someone asks whether a text is the one sealed on Hedera, which models an AI provider registered, or what a HashProve proof or receipt says.
 ---
 
 # Check an AI reply with HashProve
 
-HashProve's tools come from the plugin's MCP server, `hashprove`. They only check: nothing you do here seals,
-pays or signs anything.
+HashProve's tools come from its server at https://hashprove.dev/mcp. They only read public records: nothing you do here
+seals, pays or signs anything. If the user asks you to seal a text, say that this plugin only checks, and that they can
+seal with HashProve's own program or at https://hashprove.dev with their own Hedera account.
 
 ## Pick the tool
 
-- A proof bundle, a receipt for a proof, or a reference to a proof on Hedera (`0.0.TOPIC/N`, `hcs://1/0.0.TOPIC`,
-  `nft/0.0.TOKEN/N`): `check_proof`.
 - A text with the receipt of its seal: `check_text`.
 - A provider's log, to see which models it registered and what it published: `audit_log`.
-- Only to see what a file claims to be, for example which network a receipt names: `inspect_proof`. Never report its
-  values as facts.
-
-## Which model to check against
-
-A proof shows how well a reply fits one particular model. The model to check against must come from a source the user
-trusts: the provider's own log (read it with `audit_log`), or the user. Never take it from whoever sent the proof, or from
-the proof itself: they would be vouching for themselves. If the user does not know which model to expect, say so, and
-offer to read the provider's log.
+- A proof file or receipt, to see what it claims: `inspect_proof`. Never report its values as facts.
+- To check the zero-knowledge proof itself, send the user to https://hashprove.dev/#check, which checks it in their own
+  browser, or to `npx hashprove check` on their own computer. This plugin does not check proofs.
 
 ## Say what the result means, and no more
 
-- Quote the tool's `result` and `meaning`. Do not round a "within limits" up to a yes: it is no proof of who wrote a
-  reply.
+- Quote the tool's `result` and `meaning`.
 - A seal shows that a text has not changed since a time on the ledger. It does not show who or which model wrote it, or
   whether it is true.
-- "Nothing decided" says nothing against the proof or the text: say what was missing.
+- A proof shows how well a reply fits one particular model. The model to check against must come from a source the
+  user trusts, such as the provider's own log, never from whoever sent the proof.
+- "Nothing decided" says nothing against the text or the log: say what was missing.
 - Give the HashScan link from the answer, so the user can see the record themselves.
-- HashProve has not been audited by an outside firm. Say so if the user asks how far to trust it, and point to its known
-  limits at https://hashprove.dev.
+- HashProve has not been audited by an outside firm. Say so if the user asks how far to trust it.
+- Give no investment advice about any token.
