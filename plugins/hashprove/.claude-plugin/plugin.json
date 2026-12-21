@@ -2,7 +2,7 @@
   "name": "hashprove",
   "displayName": "HashProve",
   "version": "1.0.0",
-  "description": "Check whether a text is the one that was sealed on the Hedera ledger, read an AI provider's HashProve log, and see what a HashProve proof claims. HashProve records proofs made with Anthropic's open-source FlashProve on Hedera. This plugin only checks: it seals nothing, has no wallet, and needs no account or key.",
+  "description": "Check whether a text is the one that was sealed on the Hedera ledger, read an AI provider's HashProve log, and see what a HashProve proof claims. HashProve records proofs made with the open-source FlashProve standard on Hedera. This plugin only checks: it seals nothing, has no wallet, and needs no account or key.",
   "author": {
     "name": "ColdAI LLC",
     "url": "https://coldai.org/hashprove/"

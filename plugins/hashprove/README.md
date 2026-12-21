@@ -1,10 +1,11 @@
-# HashProve for Claude
+# HashProve plugin
 
-Check which AI model wrote a reply, and whether a text is the one that was sealed on the Hedera ledger.
+Check whether a text is the one that was sealed on the Hedera ledger, read an AI provider's HashProve log, and see what
+a HashProve proof claims.
 
-[HashProve](https://coldai.org/hashprove/) checks proofs made with Anthropic's open-source
-[FlashProve](https://github.com/anthropics/FlashProve), and records proofs and seals on Hedera, a public ledger that
-nobody can rewrite. It is made by ColdAI LLC and is open source under the Apache-2.0 licence:
+[HashProve](https://coldai.org/hashprove/) checks proofs made with the open-source
+[FlashProve](https://github.com/anthropics/FlashProve) standard, and records proofs and seals on Hedera, a public ledger
+that nobody can rewrite. It is made by ColdAI LLC and is open source under the Apache-2.0 licence:
 [github.com/ColdAI-org/hashprove](https://github.com/ColdAI-org/hashprove). It is an independent project, not affiliated
 with Anthropic, Hedera, Succinct or trustless-ai.
 
@@ -19,6 +20,12 @@ sealed text or a reference to one on Hedera, Claude can check it for you:
 | `audit_log` | Reads a provider's HashProve log on Hedera: which models it registered, and its seals and public proofs. |
 | `inspect_proof` | Shows what a proof or receipt claims about itself, without checking it. |
 
+## Examples
+
+- "Read the HashProve log of account 0.0.10991263 on Hedera. Which models has it registered, and is the log unbroken?"
+- "Here is a text and its HashProve receipt. Is this exactly the text that was sealed, and since when?" (paste both)
+- "What does this HashProve proof claim: which model, and which reply?" (paste the proof file or its base64)
+
 ## What it does not do
 
 This plugin only checks. It seals nothing, has no wallet, holds no keys, makes no payments and needs no account. A
@@ -27,7 +34,7 @@ text has not changed since it was sealed; it does not show who wrote it or wheth
 
 ## Checking a proof itself
 
-One proof check takes more computing than the free server may spend on a request, so this plugin does not check the
+One proof check takes more computing than the hosted server may spend on a request, so this plugin does not check the
 zero-knowledge proof. It sends you to [hashprove.dev/#check](https://hashprove.dev/#check), which checks it in your own
 browser, or to `npx hashprove check` on your own computer.
 
